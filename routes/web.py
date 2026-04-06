@@ -8,7 +8,7 @@ templates_path = os.path.join(current_dir,"..","templates")
 router = APIRouter(tags=["web"], 
                    responses={status.HTTP_404_NOT_FOUND: {"message": "No encontrado"}}
 )
-
+   
 templates = Jinja2Templates(directory=templates_path)
 
 @router.get("/login")

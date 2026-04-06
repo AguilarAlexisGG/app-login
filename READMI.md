@@ -9,8 +9,12 @@ Cambiar
 a
     hashed_password: Mapped[str] = mapped_column(String(255), nullable=True)
 
+import sqlalchemy import JSON
+
 
 Agregar tabla SocialProvider y relacion con User:
+
+
 
     # Relación con Provedores para Loging
     social_providers: Mapped[list["SocialProvider"]] = relationship(
@@ -39,7 +43,7 @@ Agregar archivo oauth.py
 
 auth.py  -  Modificar:
     from fastapi import APIRouter, Depends, Request, HTTPException
-    from .. import models, schemas, oauth
+    from oauth import oauth
 
     #########Final del archivo#######
 
@@ -129,6 +133,13 @@ main.py  -  modificar:
     GOOGLE_CLIENT_SECRET=
 
 
+security.py - modificar:
+    _pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")
+
+
+config.py - modificar clase:
+    GOOGLE_CLIENT_ID: str 
+    GOOGLE_CLIENT_SECRET: str 
 
 INSTALL:
     pip install itsdangerous
